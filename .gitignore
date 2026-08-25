@@ -4,6 +4,7 @@
 !.gitignore
 !.gitlab-ci.yml
 !.pre-commit-config.yaml
+!.cursor
 /build/
 /docs/_build
 /qsprpred/_version.py

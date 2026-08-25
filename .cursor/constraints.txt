@@ -1,0 +1,18 @@
+# Dependency constraints for the QSPRpred Cloud Agent development environment.
+#
+# These pins keep the (otherwise unpinned) dependency tree of QSPRpred coherent
+# and wheel-installable on Python 3.12. They are only used by the environment
+# install command via `pip -c` and do not change the package's own metadata.
+#
+# Why these are needed:
+#   * papyrus_scripts 3.x requires `numpy>=2` while still depending on the
+#     classic `mordred` (which relies on numpy<2 era APIs). That combination is
+#     unsatisfiable, so pip backtracks scikit-learn down to a 1.3.0 source
+#     tarball that fails to build on Python 3.12. Pinning papyrus_scripts below
+#     3 and numpy below 2 restores a coherent, wheel-available stack
+#     (numpy 1.26, scikit-learn 1.4, mordred 1.2, rdkit 2026.x).
+#   * pandas 3.x introduces breaking changes not yet supported by this
+#     codebase; pin below 3 for a stable stack.
+numpy<2
+pandas<3
+papyrus_scripts<3

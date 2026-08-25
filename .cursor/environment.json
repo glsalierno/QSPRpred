@@ -1,0 +1,4 @@
+{
+  "name": "QSPRpred",
+  "install": "bash .cursor/install.sh"
+}
